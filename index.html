@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LaunchMe video editor</title>
+<meta name="claude:search" content="LaunchMe is an open source website for making fast launch videos. Pick one of twelve quick-cut motion graphic templates, change every word, photo, clip, sticker, doodle and colour, then export an MP4. Full-screen landscape photos, big white type, tilted stickers, glass cards and a dock on every page. Also called a promo video maker or motion graphics editor.">
+<meta name="description" content="Fast, editable launch videos in the browser. Open source.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffe14a'/%3E%3Cpath d='M12 8v16l13-8z' fill='%2314212e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+<div id="bg" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="d-loops" viewBox="0 0 120 80"><path pathLength="1" d="M4 34C14 4 44 2 40 24S16 44 28 22 70 2 66 28 40 50 54 28 98 10 94 38 72 62 84 42s34-10 30 12-12 18-22 22"/></symbol>
+  <symbol id="d-halves" viewBox="0 0 120 110"><path pathLength="1" d="M8 46 92 6c14 28 2 56-24 62S16 66 8 46ZM38 84l68-32c14 26 4 50-22 54S46 100 38 84Z"/></symbol>
+  <symbol id="d-scales" viewBox="0 0 120 70"><path pathLength="1" d="M4 6q10 18 20 0M36 6q10 18 20 0M68 6q10 18 20 0M100 6q8 18 18 0M20 28q10 18 20 0M52 28q10 18 20 0M84 28q10 18 20 0M52 50q10 18 20 0"/></symbol>
+  <symbol id="d-scribble" viewBox="0 0 160 30"><path pathLength="1" d="M3 9c12-8 6 12 18 7s4 10 18 3 6 9 18 4M82 20c12-8 6 10 18 4s6 8 18 2 8 6 36-2"/></symbol>
+  <symbol id="d-spark" viewBox="0 0 80 80"><path pathLength="1" d="M40 4v18M40 58v18M4 40h18M58 40h18M15 15l12 12M53 53l12 12M65 15 53 27M27 53 15 65"/></symbol>
+</defs></svg>
+
+<div id="site">
+  <header class="top"><a class="logo" href="#home">LAUNCHME</a></header>
+  <div class="ink" aria-hidden="true">
+    <svg class="i1"><use href="#d-loops"/></svg><svg class="i2"><use href="#d-scales"/></svg><svg class="i3"><use href="#d-halves"/></svg><svg class="i4"><use href="#d-scribble"/></svg><svg class="i5"><use href="#d-scribble"/></svg><svg class="i6"><use href="#d-spark"/></svg>
+    <b class="s1"></b><b class="s2"></b><b class="s3"></b>
+  </div>
+
+  <main class="page" id="p-home">
+    <h1>Make a launch <span class="nw">video <button class="tag t1" data-open="word-rush"><i><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg></i>Word rush</button></span> <span class="nw"><button class="tag t2" data-open="photo-rush"><i><svg viewBox="0 0 24 24"><path d="M12 20S3 14 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14 12 20 12 20z"/></svg></i>Photo rush</button> that</span> moves fast</h1>
+    <section class="glass try">
+      <canvas id="hero" width="960" height="540" role="img" aria-label="Preview of the Look up template"></canvas>
+      <label for="try-name">Your product name</label>
+      <div><input id="try-name" maxlength="18" value="LaunchMe" autocomplete="off"><button class="btn hot" id="try-go">Edit it</button></div>
+    </section>
+    <p class="note"><span>Twelve fast templates.</span><span>Every word, clip and cut</span><span>is yours to change.</span></p>
+    <button class="stack" id="stack"><span class="glass"></span><span class="glass"></span><span class="glass front"><canvas width="240" height="180" aria-hidden="true"></canvas><span><small id="st-meta"></small><b id="st-name"></b><small>Open template</small></span></span></button>
+  </main>
+
+  <main class="page" id="p-templates" hidden>
+    <h1>Pick one and run</h1>
+    <div class="chips" id="chips" role="group" aria-label="Filter templates"></div>
+    <div id="grid"></div>
+    <p class="small">Product names in the templates are made up.</p>
+  </main>
+
+  <main class="page" id="p-how" hidden>
+    <h1>Three moves and it’s out</h1>
+    <div class="steps">
+      <section class="glass"><canvas id="how1" width="640" height="360" aria-hidden="true"></canvas><h2>Pick a pace</h2><p>Twelve templates, all under nine seconds. Each opens in 16:9, 1:1, 4:5 or 9:16.</p></section>
+      <section class="glass"><canvas id="how2" width="640" height="360" aria-hidden="true"></canvas><h2>Change everything</h2><p>Drop in your photos and clips, retype the words, drag layers around, and recolour the whole video in one tap.</p></section>
+      <section class="glass"><div class="prog"><canvas id="how3" width="640" height="360" aria-hidden="true"></canvas><i id="how-bar"></i></div><h2>Export an MP4</h2><p>It is made in your browser tab at up to 1080p and 60 frames a second. No account and no watermark.</p></section>
+    </div>
+    <a class="btn hot big" href="#templates">Choose a template</a>
+  </main>
+
+  <main class="page" id="p-source" hidden>
+    <h1>Take the whole thing</h1>
+    <div class="two">
+      <section class="glass"><h2>Free to run, fork and change</h2><p>LaunchMe’s code is MIT licensed. It is plain HTML, CSS and JavaScript with no build step and no server. Your photos and clips stay on your device.</p><p>A video is one JSON file. Save it, keep it in git, send it to a teammate, or turn it into a new template.</p>
+      <details><summary>Photo credits</summary><p>Meadow by Peter Thomas, canyon by Ashim D’Silva, sea by Nattu Adnan, dahlia by TJ Holowaychuk, tower by Viktor Forgacs and petals by Martin Adams, all from Unsplash. Pier from Unsplash, CC0. Launch pad and orbit by SpaceX, CC0. Coffee by Rachel Michetti, CC0.</p></details></section>
+      <pre class="glass"><code>{
+  "ratio": "16:9",
+  "colors": { "accent": "#ffe14a" },
+  "scenes": [{
+    "dur": 0.6,
+    "transition": "whip",
+    "layers": [{
+      "type": "text",
+      "text": "LOOK UP",
+      "x": 0.04, "y": 0.08,
+      "w": 0.92, "h": 0.84,
+      "size": 34,
+      "in": "slam"
+    }]
+  }]
+}</code></pre>
+    </div>
+  </main>
+
+  <nav class="dock glass" aria-label="Pages">
+    <a href="#home" style="--c:#ffe14a"><i><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></i>Home</a>
+    <a href="#templates" style="--c:#ff9fd0"><i><svg viewBox="0 0 24 24"><path d="M3 5h11v8H3zM16 5h5v14h-5zM3 15h11v4H3z"/></svg></i>Templates</a>
+    <a href="#how" style="--c:#9fe3b4"><i><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg></i>How</a>
+    <a href="#source" style="--c:#c5b6ff"><i><svg viewBox="0 0 24 24"><path d="m8 6 1.500 1.500L5 12l4.500 4.500L8 18l-6-6zM16 6l-1.500 1.500L19 12l-4.500 4.500L16 18l6-6z"/></svg></i>Source</a>
+    <a href="#editor" style="--c:#ffffff"><i><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i>Editor</a>
+  </nav>
+</div>
+
+<div id="editor" hidden>
+  <header class="bar">
+    <a class="logo" href="#home" aria-label="LaunchMe home">LaunchMe</a>
+    <input id="name" aria-label="Project name" maxlength="80">
+    <button class="ico" id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12"/></svg></button>
+    <button class="ico" id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0 0 12"/></svg></button>
+    <select id="ratio" aria-label="Video shape"></select>
+    <button class="btn hot" id="export">Export</button>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="wrap" id="wrap">
+      <canvas id="view" role="img" aria-label="Video preview"></canvas>
+      <i id="gx"></i><i id="gy"></i>
+      <div id="box" hidden><b data-h="e"></b><b data-h="se"></b></div>
+    </div>
+  </div>
+
+  <section class="time" aria-label="Timeline">
+    <div class="transport">
+      <button class="ico solid" id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playicon" d="M7 4v16l13-8z"/></svg></button>
+      <output id="clock"></output>
+      <span class="gap"></span>
+      <button class="btn" data-add="text">Text</button>
+      <button class="btn" data-add="media">Photo or clip</button>
+      <button class="btn" data-add="shape">Shape</button>
+      <button class="btn" data-add="sticker">Sticker</button>
+      <button class="btn" data-add="doodle">Doodle</button>
+    </div>
+    <div class="scroll" id="scroll"><div id="strip"></div></div>
+    <div id="tracks"></div>
+  </section>
+
+  <aside>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="layer">Layer</button><button role="tab" data-tab="scene">Scene</button><button role="tab" data-tab="brand">Brand</button></div>
+    <div id="panel"></div>
+  </aside>
+</div>
+
+<dialog id="exporter" aria-labelledby="ex-title">
+  <h2 id="ex-title">Export MP4</h2>
+  <div id="ex-form">
+    <label for="ex-size">Size</label><select id="ex-size"></select>
+    <label for="ex-fps">Frames per second</label><select id="ex-fps"><option value="30">30</option><option value="60">60, smoother and slower to export</option></select>
+    <p>The video is made in this tab. Keep it open until it finishes.</p>
+  </div>
+  <div id="ex-run" hidden><progress id="ex-bar" max="1" value="0"></progress><p id="ex-text" role="status"></p></div>
+  <div id="ex-done" hidden><video id="ex-video" controls playsinline></video><p id="ex-note"></p></div>
+  <div class="row"><button class="btn" id="ex-close">Close</button><button class="btn hot" id="ex-go">Export</button></div>
+</dialog>
+<input type="file" id="file" hidden><div id="toast" role="status"></div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

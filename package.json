@@ -1,0 +1,11 @@
+{
+  "name": "launchme",
+  "version": "0.1.0",
+  "description": "Open source launch video editor that runs in the browser",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes serve@14 .",
+    "test": "node --test"
+  }
+}
