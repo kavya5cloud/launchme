@@ -16,7 +16,107 @@ const photo = (name, motion = 'in', o = {}) => M(name, 0, 0, 1, 1, { in: 'none',
 const shout = (text, o = {}) => T(text, .04, .08, .92, .84, 34, { ...mid, in: 'slam', lh: .88, ...o });
 const line = (text, y, o = {}) => T(text, .08, y, .84, .12, 4, { ...mid, font: 'body', weight: 700, in: 'fade', start: .25, lh: 1.1, ...o });
 
+const U = (kind, text, x, y, w, h, o = {}) => ({ type: 'ui', kind, text, x, y, w, h, in: 'rise', ...o });
+const grid = (ink = 'ink') => U('grid', '', 0, 0, 1, 1, { in: 'none', ink });
+
 export const TEMPLATES = [
+  {
+    id: 'ai-launch', name: 'AI launch', kind: 'AI', about: 'Meet it, ask it, watch it answer. Clean and white.', poster: 3.6,
+    ratio: '16:9', fonts: { display: 'Inter Tight', body: 'Inter Tight' },
+    colors: { bg: '#fbfbfc', ink: '#15171c', accent: '#ff7a59', alt: '#ffffff' },
+    scenes: [
+      scene(1.7, 'bg', 'cut', T('Meet Juno', .1, .3, .6, .4, 17, { weight: 550, in: 'blur', align: 'right', tall: at(.08, .44, .84, .16, 17) }), U('orb', '', .74, .36, .15, .27, { in: 'pop', loop: 'float', start: .35, color: '#ffd0f0', tall: at(.34, .24, .32, .18) })),
+      scene(2.3, 'bg', 'fade', T('Ask for the week', .1, .2, .8, .16, 7, { ...mid, weight: 550, in: 'blur' }), U('prompt', 'Plan my launch week and write the posts', .14, .46, .72, .15, { tall: at(.06, .46, .88, .08) })),
+      scene(2.8, 'bg', 'fade', U('chip', 'Monday, 7:45 am', .38, .07, .24, .085, { in: 'pop', tall: at(.25, .08, .5, .05) }), T('Done before breakfast.', .1, .19, .8, .14, 6, { ...mid, weight: 550, in: 'blur' }),
+        U('card', 'Posts written\n14\nready to review', .08, .42, .26, .36, { start: .3, tall: at(.08, .36, .84, .16) }), U('card', 'Replies sent\n238\nsince midnight', .37, .42, .26, .36, { start: .45, tall: at(.08, .54, .84, .16) }), U('card', 'Bugs filed\n3\nwith steps', .66, .42, .26, .36, { start: .6, tall: at(.08, .72, .84, .16) })),
+      scene(1.2, 'accent', 'zoom', T('Juno works nights.', .06, .2, .88, .6, 16, { ...mid, weight: 600, color: 'alt', in: 'blur' })),
+      scene(1.9, 'bg', 'fade', U('orb', '', .43, .16, .14, .25, { in: 'pop', color: '#ffd0f0', tall: at(.34, .24, .32, .18) }), T('Juno', .1, .44, .8, .26, 17, { ...mid, weight: 600, in: 'blur', start: .1 }), line('Join the waitlist at juno.example', .76, { weight: 500 })),
+    ],
+  },
+  {
+    id: 'benchmark', name: 'Benchmark', kind: 'Numbers', about: 'Bars race on black. For speed and price claims.', poster: 2,
+    ratio: '16:9', fonts: { display: 'Space Grotesk', body: 'Space Grotesk' },
+    colors: { bg: '#08080a', ink: '#f3f3f1', accent: '#ff6a2b', alt: '#1b1b20' },
+    scenes: [
+      scene(.9, 'bg', 'cut', grid(), shout('How fast?', { weight: 500, in: 'blur', size: 24 })),
+      scene(2.3, 'bg', 'cut', grid(), U('bars', 'Runtime A 63 t/s\n*Kiln 274 t/s\nRuntime B 125 t/s', .08, .2, .86, .6, { in: 'fade' })),
+      scene(.7, 'accent', 'whip', shout('4.3×', { weight: 700, color: 'bg', size: 48 })),
+      scene(1.7, 'bg', 'cut', grid(), T('$0.37 / M', .08, .2, .84, .6, 25, { weight: 500, in: 'type' })),
+      scene(1.2, 'ink', 'flash', T('Same model. Smaller bill.', .06, .14, .88, .72, 17, { weight: 700, color: 'bg', in: 'slam' })),
+      scene(1.8, 'bg', 'zoom', grid(), T('Kiln', .06, .16, .88, .5, 34, { ...mid, weight: 700, in: 'blur' }), line('kiln.example', .8, { color: 'accent' })),
+    ],
+  },
+  {
+    id: 'ui-pop', name: 'UI pop', kind: 'Product', about: 'Cards, pills and a pointer. For fintech and consumer apps.', poster: 4.9,
+    ratio: '16:9', fonts: { display: 'Figtree', body: 'Figtree' },
+    colors: { bg: '#0a84ff', ink: '#0b1c33', accent: '#ff5a36', alt: '#ffffff' },
+    scenes: [
+      scene(1.1, 'alt', 'cut', T('$347', .05, .1, .9, .8, 60, { ...mid, weight: 600, color: 'bg', in: 'echo' })),
+      scene(1.8, 'alt', 'cut', T('split four ways', .1, .4, .8, .2, 10, { ...mid, weight: 700, color: 'bg', in: 'blur' }),
+        ...[[.12, .14], [.6, .1], [.16, .72], [.64, .74]].map(([x, y], i) => U('chip', '$86.75', x, y, .22, .13, { color: ['#c8f560', '#ffd84a', '#9fe8ff', '#ffb3dc'][i], in: 'pop', start: .15 + i * .12, tall: at(i % 2 ? .52 : .1, i < 2 ? .24 : .7, .38, .06) })), U('cursor', '', .77, .82, .06, .1, { in: 'none', start: .5, tall: at(.74, .74, .1, .06) })),
+      scene(1.5, 'alt', 'whip', U('pills', 'fast\nsimple\nsecure\nshared', 0, 0, 1, 1, { in: 'none', color: 'bg', ink: 'alt' })),
+      scene(2.5, 'bg', 'zoom', T('Money, minus the maths', .1, .4, .8, .2, 8.4, { ...mid, weight: 700, color: 'alt', in: 'blur' }),
+        U('card', 'Budget left\n$120\nresets Friday', .05, .07, .27, .3, { start: .15, rot: -3, tall: at(.06, .08, .52, .13) }), U('chart', 'Saved\n$1,950\n1 2 2 4 5 9', .68, .05, .26, .34, { start: .3, rot: 3, tall: at(.42, .23, .52, .15) }), U('chat', 'Dinner was $347\n> Already split', .05, .66, .36, .28, { start: .4, tall: at(.06, .63, .8, .12) }), U('steps', 'Priya paid\nSam paid\nLeo paid', .7, .64, .25, .3, { start: .5, ink: 'alt', tall: at(.3, .78, .6, .15) })),
+      scene(1.7, 'accent', 'flash', T('Halfsies', .06, .16, .88, .5, 30, { ...mid, weight: 800, color: 'alt', in: 'letters' }), line('On the App Store Friday', .74, { color: 'alt' })),
+    ],
+  },
+  {
+    id: 'agent-day', name: 'Agent at work', kind: 'AI', about: 'One day, hour by hour, on a laptop. For agents and automations.', poster: 3.6,
+    ratio: '16:9', fonts: { display: 'Inter Tight', body: 'Inter Tight' },
+    colors: { bg: '#f4f1ea', ink: '#1c1a17', accent: '#6a5cff', alt: '#ffffff' },
+    scenes: [
+      scene(1.2, 'bg', 'cut', T('You closed the laptop.', .08, .2, .84, .6, 15, { ...mid, weight: 600, in: 'blur' })),
+      scene(2.2, 'bg', 'fade', photo('pier', 'in', { dim: .1 }), M('editor', .2, .12, .6, .66, { frame: 'laptop', fy: 0, in: 'rise', tall: at(.1, .3, .8, .27) }), U('chip', 'It kept working', .35, .84, .3, .1, { start: .5, in: 'pop', tall: at(.2, .66, .6, .06) })),
+      ...[['11:20 pm', 'Customer asks for a refund\n> Refunded, and the bug is logged'], ['2:05 am', 'Build is failing on main\n> Fixed the flaky test, all green'], ['6:40 am', 'What did I miss?\n> Nothing. Here is the summary']].map(([time, talk]) =>
+        scene(1.5, 'bg', 'whip', U('chip', time, .4, .1, .2, .09, { in: 'pop', tall: at(.3, .18, .4, .05) }), U('chat', talk, .12, .32, .76, .44, { in: 'none', start: .1, tall: at(.06, .36, .88, .2) }))),
+      scene(1.9, 'accent', 'zoom', T('Night Shift', .06, .2, .88, .42, 24, { ...mid, weight: 700, color: 'alt', in: 'blur' }), line('Try it free at nightshift.example', .7, { color: 'alt' })),
+    ],
+  },
+  {
+    id: 'before-after', name: 'Before and after', kind: 'Product', about: 'The old way, then yours. For replacing a painful tool.', poster: 4.3,
+    ratio: '16:9', fonts: { display: 'Figtree', body: 'Figtree' },
+    colors: { bg: '#e9ecef', ink: '#17191d', accent: '#12b76a', alt: '#ffffff' },
+    scenes: [
+      scene(.8, 'ink', 'cut', shout('The old way', { color: 'alt', size: 24, in: 'slam' })),
+      scene(1.9, 'bg', 'cut', ...[['Export the CSV', .06, .1, -4], ['Fix the dates', .5, .07, 3], ['Email it again', .12, .4, 2], ['v7 FINAL final', .54, .38, -3], ['Ask who has it', .3, .7, 4]].map(([t, x, y, rot], i) => U('chip', t, x, y, .38, .17, { rot, in: 'slam', start: i * .2, tall: at(.08 + (i % 2) * .16, .12 + i * .15, .68, .09) }))),
+      scene(.7, 'accent', 'flash', shout('Now', { color: 'alt', size: 40 })),
+      scene(2.2, 'alt', 'zoom', T('One link. Always current.', .06, .18, .42, .64, 11, { weight: 800, in: 'blur', tall: at(.08, .1, .84, .26, 13) }), U('steps', 'Connected\nCleaned\nShared', .56, .2, .38, .6, { start: .2, tall: at(.12, .46, .8, .34) })),
+      scene(1.7, 'accent', 'whip', T('Sheetless', .06, .2, .88, .42, 26, { ...mid, weight: 800, color: 'alt', in: 'letters' }), line('Import your first sheet today', .7, { color: 'alt' })),
+    ],
+  },
+  {
+    id: 'big-news', name: 'Big news', kind: 'Numbers', about: 'A round, a record or a million users. Built around one chart.', poster: 3.2,
+    ratio: '16:9', fonts: { display: 'Archivo', body: 'Archivo' },
+    colors: { bg: '#0d2b1f', ink: '#eafbe9', accent: '#b8f34a', alt: '#17402f' },
+    scenes: [
+      scene(1, 'accent', 'cut', shout('Some news', { color: 'bg', weight: 800, size: 26, in: 'letters' })),
+      scene(2.5, 'bg', 'zoom', U('chart', 'Teams on Fernway\n1,204\n1 2 2 3 5 6 9 14', .48, .1, .46, .8, { tall: at(.08, .4, .84, .42) }), T('Two years, one curve', .06, .16, .36, .68, 10, { weight: 800, in: 'lines', tall: at(.08, .1, .84, .24, 13) })),
+      scene(2, 'ink', 'whip', T('$4,200,000', .04, .16, .92, .46, 26, { ...mid, weight: 800, color: 'bg', in: 'count' }), line('raised to keep going', .68, { color: 'bg', size: 6 })),
+      scene(1.9, 'bg', 'flash', T('Fernway', .05, .18, .9, .44, 28, { ...mid, weight: 800, color: 'accent', in: 'blur' }), line('We are hiring at fernway.example', .7)),
+    ],
+  },
+  {
+    id: 'quiet-teaser', name: 'Quiet teaser', kind: 'Teaser', about: 'Blurred words in the dark. For the week before.', poster: 4.6,
+    ratio: '16:9', fonts: { display: 'Inter Tight', body: 'Inter Tight' },
+    colors: { bg: '#0b0b10', ink: '#f2f0ff', accent: '#7c6bff', alt: '#ff9ecb' },
+    scenes: [
+      ...['Your inbox', 'was never', 'the problem.'].map(w => scene(.95, 'bg', 'cut', shout(w, { weight: 500, size: 20, in: 'blur' }))),
+      scene(1.6, 'bg', 'fade', U('orb', '', .3, .1, .4, .8, { in: 'pop', color: 'alt', tall: at(.1, .3, .8, .4) })),
+      scene(1.2, 'bg', 'fade', shout('It was everything after.', { weight: 500, size: 17, in: 'blur' })),
+      scene(2, 'bg', 'fade', T('12.01', .06, .18, .88, .46, 32, { ...mid, weight: 600, in: 'blur' }), line('halo.example', .74, { color: 'accent', weight: 500 })),
+    ],
+  },
+  {
+    id: 'feature-wall', name: 'Moving pills', kind: 'Product', about: 'Rows of words sliding past. For feature lists and integrations.', poster: 1.6,
+    ratio: '16:9', fonts: { display: 'Syne', body: 'Figtree' },
+    colors: { bg: '#fff4d6', ink: '#1d1235', accent: '#ff4d8d', alt: '#6b2cff' },
+    scenes: [
+      scene(.8, 'alt', 'cut', shout('Plays nice with', { color: 'bg', size: 20, lh: 1 })),
+      scene(2.4, 'bg', 'zoom', U('pills', 'calendar\ninvoices\nnotes\nmaps\npayroll\nforms\nchat', 0, 0, 1, 1, { in: 'none', color: 'alt', ink: 'bg' })),
+      scene(.6, 'accent', 'cut', shout('40 apps', { color: 'bg', size: 34 })), scene(.6, 'ink', 'cut', shout('One login', { color: 'bg', size: 26, lh: 1 })),
+      scene(1.8, 'bg', 'flash', T('Latch', .06, .16, .88, .48, 32, { ...mid, color: 'alt', in: 'letters', lh: 1 }), line('See the full list at latch.example', .78)),
+    ],
+  },
   {
     id: 'look-up', name: 'Look up', kind: 'Photo', about: 'Landscapes, stickers and one loud headline.', poster: 3.2,
     ratio: '16:9', fonts: { display: 'Inter Tight', body: 'Inter Tight' },

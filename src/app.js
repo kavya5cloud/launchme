@@ -223,7 +223,7 @@ $('strip').addEventListener('pointerdown', e => {
 const blank = () => ({ id: E.uid(), dur: 1.2, bg: 'bg', transition: 'whip', layers: [make('text', { text: 'New scene', in: 'slam', weight: 800, align: 'center', x: 0.06, y: 0.15, w: 0.88, h: 0.7, size: 22, lh: .95 })] });
 function addScene(s = blank()) { change(() => P.scenes.splice(si + 1, 0, s)); strip(); pickScene(si + 1); }
 
-const label = l => (l.type === 'text' ? l.text.replace(/\s+/g, ' ').slice(0, 24) || 'Empty text' : l.type === 'media' ? (isVideo(l.asset) ? 'Clip' : 'Photo') : l.type === 'sticker' ? 'Sticker: ' + l.text.slice(0, 18) : l.type === 'doodle' ? E.DOODLES[l.kind] : 'Shape');
+const label = l => (l.type === 'text' ? l.text.replace(/\s+/g, ' ').slice(0, 24) || 'Empty text' : l.type === 'media' ? (isVideo(l.asset) ? 'Clip' : 'Photo') : l.type === 'sticker' ? 'Sticker: ' + l.text.slice(0, 18) : l.type === 'ui' ? E.UI[l.kind] : l.type === 'doodle' ? E.DOODLES[l.kind] : 'Shape');
 function tracks() {
   const s = scene();
   $('tracks').innerHTML = [...s.layers].reverse().map(l => {
@@ -261,6 +261,7 @@ document.querySelectorAll('[data-add]').forEach(b => { b.onclick = () => {
   if (k === 'text') { addLayer(make('text', { text: 'Your words here', x: 0.1, y: 0.36, w: 0.8, h: 0.28, size: 8, align: 'center' })); $('f-text')?.focus(); $('f-text')?.select(); }
   if (k === 'shape') addLayer(make('shape', { x: 0.35, y: 0.35, w: 0.3, h: 0.3, in: 'pop' }));
   if (k === 'sticker') { addLayer(make('sticker', { text: 'Brand new', x: 0.36, y: 0.42, w: 0.28, h: 0.14, rot: -6, in: 'spin', loop: 'wiggle' })); $('f-text')?.focus(); $('f-text')?.select(); }
+  if (k === 'ui') { addLayer(make('ui', { kind: 'card', text: 'New signups\n1,240\nthis week', x: 0.33, y: 0.3, w: 0.34, h: 0.4 })); $('f-text')?.focus(); }
   if (k === 'doodle') addLayer(make('doodle', { x: 0.4, y: 0.35, w: 0.2, h: 0.25, in: 'draw' }));
   if (k === 'media') pickFile('image/*,video/*', f => addMedia(f));
 }; });
@@ -307,6 +308,10 @@ function panel() {
       if (l.type === 'media') h += `<div class="row">${btn('replace', 'Replace photo or clip')}</div><div class="two">${sel('frame', 'Frame', E.FRAMES, l.frame)}${sel('motion', 'Movement', E.MOTIONS, l.motion)}</div>` + sel('fit', 'Fit', { cover: 'Fill the box', contain: 'Show all of it' }, l.fit) + rng('zoom', 'Zoom', l.zoom, 1, 4, .05) + `<div class="two">${rng('fx', 'Left to right', l.fx, 0, 1, .01, '%')}${rng('fy', 'Top to bottom', l.fy, 0, 1, .01, '%')}</div>` + rng('dim', 'Darken', l.dim, 0, .8, .02, '%') + (l.frame === 'none' ? rng('radius', 'Corners', l.radius, 0, 12, .1) : '') + (isVideo(l.asset) ? rng('trim', 'Start clip at', l.trim, 0, Math.max(1, media(l.asset)?.duration || 60), .1, 's') : '');
       if (l.type === 'shape') h += sel('shape', 'Shape', { rect: 'Rectangle', circle: 'Circle' }, l.shape) + sw('color', 'Colour', l.color) + (l.shape === 'rect' ? rng('radius', 'Corners', l.radius, 0, 20, .1) : '');
       if (l.type === 'sticker') h += `<div class="f"><label for="f-text">Words</label><input id="f-text" data-f="text" maxlength="80" value="${esc(l.text)}"></div>` + sel('icon', 'Badge', E.ICONS, l.icon) + sw('color', 'Sticker colour', l.color) + sw('ink', 'Text colour', l.ink);
+      if (l.type === 'ui') {
+        const hint = { prompt: 'What gets typed.', chat: 'One message a line. Start your replies with >', card: 'Three lines: title, number, note.', chart: 'Three lines: title, number, then the points, like 1 2 4 9.', bars: 'One bar a line, ending in its number. Start yours with * to highlight it.', steps: 'One step a line.', chip: 'One short line.', pills: 'One word a line.' }[l.kind];
+        h += sel('kind', 'Piece', E.UI, l.kind) + (hint ? `<div class="f"><label for="f-text">Content</label><textarea id="f-text" data-f="text" rows="4">${esc(l.text)}</textarea><p>${hint}</p></div>` : '') + (['cursor', 'grid', 'bars', 'steps'].includes(l.kind) ? '' : sw('color', 'Surface', l.color)) + (['cursor'].includes(l.kind) ? '' : sw('ink', 'Text and lines', l.ink)) + '<p>Highlights use the Accent colour under Brand.</p>';
+      }
       if (l.type === 'doodle') h += sel('kind', 'Doodle', E.DOODLES, l.kind) + (l.kind === 'confetti' ? '' : sw('color', 'Colour', l.color) + rng('thick', 'Line', l.thick, .2, 3, .05));
       const anims = l.type === 'text' ? Object.fromEntries(Object.entries(E.ANIMS).filter(([k]) => k !== 'draw')) : Object.fromEntries(['none', 'fade', 'rise', 'pop', 'slam', 'spin', 'wipe', ...(l.type === 'doodle' ? ['draw'] : [])].map(k => [k, E.ANIMS[k]]));
       h += `<hr><div class="two">${sel('in', 'Enters with', anims, l.in)}${sel('out', 'Leaves with', { none: 'Nothing', fade: 'Fade', rise: 'Rise' }, l.out)}</div><div class="two">${rng('start', 'Appears at', a, 0, Math.max(.1, max - .1), .05, 's')}${rng('end', 'Gone at', b, .1, max, .05, 's')}</div><div class="two">${rng('opacity', 'Opacity', l.opacity, 0, 1, .02, '%')}${rng('rot', 'Tilt', l.rot, -45, 45, 1, '°')}</div>${sel('loop', 'Keeps moving', E.LOOPS, l.loop)}<hr><div class="row">${btn('up', 'Forward')}${btn('down', 'Back')}</div><div class="row">${btn('dup', 'Duplicate')}${btn('del', 'Delete')}</div>`;
@@ -474,10 +479,11 @@ function refresh() { $('name').value = P.name; $('ratio').value = P.ratio; fitSt
 /* ---------- Pages ---------- */
 const PAGES = ['home', 'templates', 'how', 'source'];
 const page = () => (location.hash === '#editor' ? 'editor' : PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
-const demo = E.normalize(TEMPLATES[0]);
+const LOOK = TEMPLATES.find(x => x.id === 'look-up');
+const demo = E.normalize(LOOK);
 const cards = TEMPLATES.map(x => ({ x, p: E.normalize(x), seen: false, at: x.poster }));
 const open = x => start(x, P ? 'New project started. Undo brings back the last one.' : '');
-let now0 = 0, homeStale = true, stackI = 1, clock = 2.6;
+let now0 = 0, homeStale = true, stackI = 0, clock = 2.6;
 
 $('grid').innerHTML = TEMPLATES.map((x, i) => {
   const [w, h] = E.size(x, 270);
@@ -487,7 +493,7 @@ cards.forEach((c, i) => { c.el = $('grid').children[i]; c.cv = c.el.querySelecto
 const seen = new IntersectionObserver(es => es.forEach(e => { cards[+e.target.dataset.i].seen = e.isIntersecting; }), { threshold: .2 });
 cards.forEach(c => seen.observe(c.el));
 $('grid').onclick = e => { const b = e.target.closest('button'); if (b) open(TEMPLATES[+b.dataset.i]); };
-$('chips').innerHTML = ['All', 'Type', 'Photo', 'Product', 'Event'].map((k, i) => `<button data-k="${k}" aria-pressed="${!i}">${k}</button>`).join('');
+$('chips').innerHTML = ['All', ...new Set(TEMPLATES.map(x => x.kind))].map((k, i) => `<button data-k="${k}" aria-pressed="${!i}">${k}</button>`).join('');
 $('chips').onclick = e => {
   const k = e.target.dataset.k; if (!k) return;
   for (const b of $('chips').children) b.setAttribute('aria-pressed', b === e.target);
@@ -496,7 +502,7 @@ $('chips').onclick = e => {
 document.querySelectorAll('[data-open]').forEach(b => { b.onclick = () => open(TEMPLATES.find(x => x.id === b.dataset.open)); });
 
 function personalise() {
-  const name = $('try-name').value.trim() || 'Your name', src = E.normalize(TEMPLATES[0]);
+  const name = $('try-name').value.trim() || 'Your name', src = E.normalize(LOOK);
   demo.scenes.forEach((s, i) => s.layers.forEach((l, j) => { if (l.text) l.text = src.scenes[i].layers[j].text.replaceAll('LAUNCHME', name.toUpperCase()); }));
   demo.name = name + ' launch'; homeStale = true;
 }
@@ -518,7 +524,7 @@ function cover(cv, p, t) {
   paint(scratch, p, t);
   cv.getContext('2d').drawImage(scratch, (cv.width - w * k) / 2, (cv.height - h * k) / 2, w * k, h * k);
 }
-const how = E.normalize(TEMPLATES[0]), SETS = [0, 2, 3, 5, 7].map(i => PALETTES[i]);
+const how = E.normalize(LOOK), SETS = [0, 2, 3, 5, 7].map(i => PALETTES[i]);
 const howWords = ['YOUR NAME', 'YOUR DATE', 'YOUR IDEA', 'YOUR LINK'];
 let spin = 0;
 
@@ -530,7 +536,7 @@ function homeFrame(now) {
   const at = page();
   if (at === 'home') {
     paint($('hero'), demo, clock);
-    const i = 1 + Math.floor(spin / 4) % (cards.length - 1);
+    const i = Math.floor(spin / 4) % cards.length;
     if (i !== stackI) { stackI = i; showStack(); }
     const c = cards[stackI];
     cover(stackCanvas, c.p, calm ? c.x.poster : (c.x.poster + spin % 4) % E.duration(c.p));

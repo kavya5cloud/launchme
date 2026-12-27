@@ -2,9 +2,10 @@
 
 Fast, editable launch videos in the browser. Pick a quick-cut template, change every word, photo, clip, sticker, doodle and colour, and export an MP4.
 
-- 12 fast motion graphic templates, all under nine seconds, plus a blank project, each in 16:9, 1:1, 4:5 and 9:16
-- Text, photo, video clip, shape, sticker and hand-drawn doodle layers you can drag, resize and trim
-- 13 entrance animations, 9 scene transitions, browser and phone frames
+- 20 fast launch video templates, all under twelve seconds, plus a blank project, each in 16:9, 1:1, 4:5 and 9:16
+- Text, photo, video clip, shape, sticker, hand-drawn doodle and interface layers you can drag, resize and trim
+- Interface pieces with their own motion: prompt bar, chat, number card, growth chart, benchmark bars, checklist, chip, moving pills, pointer, orb
+- 15 entrance animations, 9 scene transitions, browser, phone and laptop frames
 - Faster and slower buttons that re-time the whole video
 - One palette and font pair for the whole video
 - Your own music, cut to length and faded out

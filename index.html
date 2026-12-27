@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>LaunchMe video editor</title>
-<meta name="claude:search" content="LaunchMe is an open source website for making fast launch videos. Pick one of twelve quick-cut motion graphic templates, change every word, photo, clip, sticker, doodle and colour, then export an MP4. Full-screen landscape photos, big white type, tilted stickers, glass cards and a dock on every page. Also called a promo video maker or motion graphics editor.">
+<meta name="claude:search" content="LaunchMe is an open source website for making fast launch videos. Pick one of twenty quick-cut motion graphic templates, change every word, photo, clip, sticker, doodle and colour, then export an MP4. Full-screen landscape photos, big white type, tilted stickers, glass cards and a dock on every page. Also called a promo video maker or motion graphics editor.">
 <meta name="description" content="Fast, editable launch videos in the browser. Open source.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffe14a'/%3E%3Cpath d='M12 8v16l13-8z' fill='%2314212e'/%3E%3C/svg%3E">
@@ -29,13 +29,13 @@
   </div>
 
   <main class="page" id="p-home">
-    <h1>Make a launch <span class="nw">video <button class="tag t1" data-open="word-rush"><i><svg viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg></i><span>Word rush</span></button></span> <span class="nw"><button class="tag t2" data-open="photo-rush"><i><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.300"/><path d="m5 17 5-4 3 2 3-3 4 4"/></svg></i><span>Photo rush</span></button> that</span> <span class="nw">moves fast <button class="tag t3" data-open="countdown"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.500V13l2.500 1.500M10 3h4"/></svg></i><span>Countdown</span></button></span></h1>
+    <h1>Make a launch <span class="nw">video <button class="tag t1" data-open="ai-launch"><i><svg viewBox="0 0 24 24"><path d="M12 4c.6 5 3 7.400 8 8-5 .6-7.400 3-8 8-.6-5-3-7.400-8-8 5-.6 7.400-3 8-8z"/></svg></i><span>AI launch</span></button></span> <span class="nw"><button class="tag t2" data-open="photo-rush"><i><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.300"/><path d="m5 17 5-4 3 2 3-3 4 4"/></svg></i><span>Photo rush</span></button> that</span> <span class="nw">moves fast <button class="tag t3" data-open="benchmark"><i><svg viewBox="0 0 24 24"><path d="M5 7h7M5 12h14M5 17h10"/></svg></i><span>Benchmark</span></button></span></h1>
     <section class="glass try">
       <canvas id="hero" width="960" height="540" role="img" aria-label="Preview of the Look up template"></canvas>
       <label for="try-name">Your product name</label>
       <div><input id="try-name" maxlength="18" value="LaunchMe" autocomplete="off"><button class="btn hot" id="try-go">Edit it</button></div>
     </section>
-    <p class="note"><span>Twelve fast templates.</span><span>every word, clip and cut</span><span>is yours</span></p>
+    <p class="note"><span>Twenty fast templates.</span><span>every word, clip and cut</span><span>is yours</span></p>
     <button class="stack" id="stack"><span class="glass"></span><span class="glass"></span><span class="glass front"><canvas width="240" height="180" aria-hidden="true"></canvas><span><small id="st-meta"></small><b id="st-name"></b><small>Open template</small></span></span></button>
   </main>
 
@@ -49,7 +49,7 @@
   <main class="page" id="p-how" hidden>
     <h1>Three moves and it’s out</h1>
     <div class="steps">
-      <section class="glass"><canvas id="how1" width="640" height="360" aria-hidden="true"></canvas><h2>Pick a pace</h2><p>Twelve templates, all under nine seconds. Each opens in 16:9, 1:1, 4:5 or 9:16.</p></section>
+      <section class="glass"><canvas id="how1" width="640" height="360" aria-hidden="true"></canvas><h2>Pick a pace</h2><p>Twenty templates, all under twelve seconds. Each opens in 16:9, 1:1, 4:5 or 9:16.</p></section>
       <section class="glass"><canvas id="how2" width="640" height="360" aria-hidden="true"></canvas><h2>Change everything</h2><p>Drop in your photos and clips, retype the words, drag layers around, and recolour the whole video in one tap.</p></section>
       <section class="glass"><div class="prog"><canvas id="how3" width="640" height="360" aria-hidden="true"></canvas><i id="how-bar"></i></div><h2>Export an MP4</h2><p>It is made in your browser tab at up to 1080p and 60 frames a second. No account and no watermark.</p></section>
     </div>
@@ -114,6 +114,7 @@
       <span class="gap"></span>
       <button class="btn add" data-add="text" title="Text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.500V5h14v2.500M12 5v14M9.500 19h5"/></svg><span>Text</span></button>
       <button class="btn add" data-add="media" title="Photo or clip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="3"/><circle cx="8.700" cy="10" r="1.400"/><path d="m4 17 5-4 3.500 2.500L16 12l4.500 4"/></svg><span>Photo or clip</span></button>
+      <button class="btn add" data-add="ui" title="UI piece"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M7 10h5M7 14h10"/></svg><span>UI</span></button>
       <button class="btn add" data-add="shape" title="Shape"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="5.500"/><rect x="11" y="11" width="9.500" height="9.500" rx="2"/></svg><span>Shape</span></button>
       <button class="btn add" data-add="sticker" title="Sticker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h6zM20 13h-4a3 3 0 0 0-3 3v4"/></svg><span>Sticker</span></button>
       <button class="btn add" data-add="doodle" title="Doodle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-9 8-11 8-6s-5 8-3 9 5-9 8-8-2 7 0 7 3-2 5-4"/></svg><span>Doodle</span></button>
