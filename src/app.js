@@ -146,7 +146,7 @@ function playMusic() { if (!musicId || !music.src) return; try { music.currentTi
 function setPlaying(on) {
   const paused = playing && !on;
   playing = on;
-  $('playicon').setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z');
+  $('playicon').setAttribute('d', on ? 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z' : 'M8 5.5v13a1 1 0 0 0 1.5.85l10.5-6.5a1 1 0 0 0 0-1.7L9.500 4.650A1 1 0 0 0 8 5.500z');
   $('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
   if (on) { if (t >= E.duration(P) - 0.05) t = 0; playMusic(); } else music.pause();
   if (P && !$('editor').hidden) { followScene(); place(); if (paused) panel(); }
@@ -174,7 +174,7 @@ function loop(now) {
       dirty = false;
       syncClips(P, t, playing);
       paint(view, P, t);
-      $('clock').textContent = clockText(t) + (innerWidth > 820 ? ` / ${clockText(E.duration(P))}` : '');
+      $('clock').textContent = clockText(t) + (innerWidth > 640 ? ` / ${clockText(E.duration(P))}` : '');
       $('head').style.left = t * scale() + 'px';
       readyMusic();
     }
@@ -184,7 +184,7 @@ function loop(now) {
 whenMediaLoads(() => { dirty = true; clearTimeout(thumbTimer); thumbTimer = setTimeout(() => { thumbs(); homeStale = true; }, 120); });
 
 /* ---------- Timeline ---------- */
-const scale = () => Math.max(44, ($('scroll').clientWidth - 100) / Math.max(1, E.duration(P)));
+const scale = () => Math.max(38, ($('scroll').clientWidth - 80) / Math.max(1, E.duration(P)));
 function strip() {
   const k = scale();
   $('strip').innerHTML = P.scenes.map((s, i) => `<button class="sc" data-i="${i}" style="width:${s.dur * k}px" aria-label="Scene ${i + 1}, ${s.dur.toFixed(1)} seconds"><canvas></canvas><span>${s.dur.toFixed(1)}s</span><i></i></button>`).join('') + '<button class="btn" id="addscene" aria-label="Add scene" title="Add scene">+</button><div id="head"></div>';
@@ -552,6 +552,12 @@ function homeFrame(now) {
   }
   homeStale = false;
 }
+
+// The doodles lean a little towards the pointer.
+if (!calm) addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || $('site').hidden) return;
+  document.body.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); document.body.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
+});
 
 /* ---------- Start ---------- */
 let askedCards = false;
